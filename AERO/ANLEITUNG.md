@@ -40,6 +40,39 @@ und es werden keine Daten verschickt.
 erneut starten. Die Umgebung wird dann frisch angelegt. Meldet das Fenster
 „Port belegt“, läuft Aero Studio schon in einem anderen Fenster.
 
+**Lizenz**
+
+Aero Studio braucht eine gültige Lizenzdatei `lizenz.json`. Ohne sie, oder nach
+ihrem Ablaufdatum, erscheint statt der Oberfläche nur eine Sperrseite, und auch
+die Kommandozeilenbefehle laufen nicht.
+
+* Die Datei gibt es beim Aero-Teamleiter. Sie gehört in den Ordner `AERO`
+  (neben `Aero Studio.bat`) oder nach `C:\Users\<Name>\.aerostudio\`. Danach
+  die Seite neu laden.
+* Im schwarzen Fenster steht beim Start, für wen die Lizenz gilt und wie lange
+  noch. 14 Tage vor dem Ablauf erscheint oben in der Oberfläche ein roter Hinweis.
+* Die Datei ist signiert. Ein von Hand geändertes Datum macht sie ungültig,
+  ebenso eine zurückgestellte Systemuhr.
+* `lizenz.json` wird nicht mit ins Repository hochgeladen.
+
+**Für den Lizenzgeber:** Lizenzen stellt nur aus, wer den privaten Schlüssel
+`aerostudio_lizenz_privat.key` hat. Er gehört nie ins Repository und nicht
+in den Ordner `AERO`.
+
+```
+.venv\Scripts\python -m aerostudio.lizenz ausstellen --inhaber "Max Muster" --bis 2027-09-30 --privat C:\Pfad\aerostudio_lizenz_privat.key --aus lizenz.json
+.venv\Scripts\python -m aerostudio.lizenz pruefen lizenz.json
+```
+
+Ist der private Schlüssel verloren oder in falsche Hände geraten, erzeugt
+`python -m aerostudio.lizenz schluessel --privat <neue Datei>` ein neues Paar.
+Danach den geänderten `aerostudio/lizenz_schluessel.pub` committen; alle alten
+Lizenzen sind damit ungültig.
+
+Zur Einordnung: Wer Python kann, kann die Prüfung im lokalen Programm
+herausnehmen, denn das Programm ist offener Quelltext. Wirklich nicht zu
+umgehen ist die Sperre nur in der gehosteten Web-Version.
+
 ---
 
 ## 2. Grundidee: der Entwurf ist eine Datei
@@ -273,6 +306,11 @@ Browser erreichbar ist. Der Einstieg dafür ist `wsgi.py`
 * IBL-, DXF- und PDF-Dateien holst du über Projekt → **„Exporte als ZIP“**.
   Das direkte Öffnen in Creo gibt es online nicht.
 * Ein Hinweisbanner oben erinnert daran.
+
+* **Lizenz:** Auch die Web-Version ist ohne gültige Lizenz gesperrt. Den
+  Inhalt der `lizenz.json` beim Hoster als geheime Umgebungsvariable
+  `AEROSTUDIO_LIZENZ` hinterlegen. Läuft sie ab, nimmt der Server keine
+  Rechnungen mehr an, bis eine neue hinterlegt ist.
 
 Lokal ändert sich durch den Web-Modus nichts.
 

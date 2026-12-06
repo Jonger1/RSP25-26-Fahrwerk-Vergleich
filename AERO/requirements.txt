@@ -26,6 +26,7 @@ PyYAML>=6.0             # Spec, Reglement und Fahrzeugbezug sind YAML
 # --- Oberflaeche -----------------------------------------------------------
 dash>=2.9               # ab hier heisst der Start app.run statt run_server
 plotly>=5.15
+flask                   # kommt mit dash; direkt benutzt fuer die Lizenzsperre am Server
 
 # --- Geometrie -------------------------------------------------------------
 matplotlib>=3.5
@@ -48,6 +49,9 @@ ezdxf>=1.0
 # Zeilen Kopf und ist gegen Creo verifiziert. DXF hat Sections, Tabellen und
 # Handles, und ein selbstgebautes DXF faellt irgendeinem CAM-Programm vor die
 # Fuesse - was man erst beim Zuschnitt merkt, und dann ist das Material weg.
+
+# --- Lizenz ----------------------------------------------------------------
+cryptography>=3.3       # Ed25519-Signatur der Lizenzdatei (aerostudio/lizenz.py)
 
 # --- Aerodynamik -----------------------------------------------------------
 neuralfoil>=0.3

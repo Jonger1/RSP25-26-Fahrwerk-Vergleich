@@ -8,3 +8,7 @@ AERO/export/
 AERO/specs/*.lock
 .idea/
 AERO/.venv/
+
+# Lizenzen sind personengebunden, private Schluessel gehoeren nie ins Repository.
+AERO/lizenz.json
+*.key

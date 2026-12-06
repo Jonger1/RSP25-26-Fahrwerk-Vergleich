@@ -757,6 +757,8 @@ def main(argv: list[str] | None = None) -> int:
     teil.add_argument("--ohne-aero", action="store_true",
                       help="nur Geometrie und Regeln, ohne Kräfte (schnell)")
     arg = teil.parse_args(argv)
+    from .. import lizenz
+    lizenz.pflicht("Der Report")
 
     from ..aero.gesamt import zielbalance_aus_datei
 

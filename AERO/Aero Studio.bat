@@ -103,6 +103,15 @@ echo   Fertig.
 echo.
 
 :starten
+rem Kommt ein Paket neu in requirements.txt (zuletzt cryptography fuer die
+rem Lizenz), fehlt es in einer schon angelegten Umgebung. Dann einmal
+rem nachinstallieren, statt mit einem ImportError abzubrechen.
+"%VPY%" -c "import cryptography, neuralfoil, dash, ezdxf" >nul 2>&1
+if %errorlevel% neq 0 (
+    echo   Fehlende Pakete werden nachinstalliert...
+    "%VPY%" -m pip install --quiet --no-warn-script-location -r "%~dp0requirements.txt"
+    echo.
+)
 echo   Der Browser oeffnet sich gleich von selbst.
 echo   Falls nicht: http://127.0.0.1:8051
 echo.

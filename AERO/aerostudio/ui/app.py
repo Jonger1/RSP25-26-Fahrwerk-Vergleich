@@ -42,6 +42,7 @@ from dash import (ALL, MATCH, Dash, Input, Output, State, callback_context,
 from ..creo import starten as creo_starten
 from ..formate import export, skelett
 from .. import regeln
+from .. import lizenz as _lizenz
 from ..aero import entwurf as aero_entwurf
 from ..aero import kaskade as aero_kaskade
 from ..aero import generator as aero_generator
@@ -1317,8 +1318,87 @@ def layout() -> html.Div:
 
 # ------------------------------------------------------------------ Callbacks
 
+def _sperrseite(status) -> html.Div:
+    """Was ohne gueltige Lizenz statt der Oberflaeche erscheint."""
+    zeilen = [html.Div(status.grund, className="as-status-fehler",
+                       style={"fontSize": "15px", "marginBottom": "12px"})]
+    if status.inhaber:
+        zeilen.append(html.Div(f"Lizenzinhaber: {status.inhaber}",
+                               className="as-hinweis"))
+    if WEB:
+        zeilen.append(html.P(
+            "Diese Web-Version ist gesperrt, bis der Betreiber eine neue "
+            "Lizenz hinterlegt.", style={"marginTop": "12px"}))
+    else:
+        zeilen += [
+            html.P("So geht es weiter:", style={"marginTop": "14px",
+                                               "fontWeight": 600}),
+            html.Ol([
+                html.Li("Eine neue Lizenzdatei beim Aero-Teamleiter anfordern."),
+                html.Li(["Die Datei ", html.Code(_lizenz.DATEINAME),
+                         " in diesen Ordner legen: ",
+                         html.Code(str(_lizenz.PROGRAMMORDNER))]),
+                html.Li("Diese Seite neu laden (F5)."),
+            ]),
+        ]
+    return html.Div([
+        html.Div(className="as-streifen"),
+        html.Div(_karte([
+            html.H2("Aero Studio ist gesperrt", style={"marginTop": 0}),
+            *zeilen,
+        ]), style={"maxWidth": "640px", "margin": "60px auto", "padding": "0 16px"}),
+    ])
+
+
+def _lizenzbanner(status):
+    """Hinweis in den letzten Tagen vor dem Ablauf."""
+    if not status.laeuft_bald_ab:
+        return None
+    return html.Div(
+        f"{status.kurztext()}. Rechtzeitig eine neue Lizenz beim "
+        f"Aero-Teamleiter anfordern - danach ist das Programm gesperrt.",
+        className="as-status-fehler",
+        style={"padding": "8px 24px", "background": "#fdecea", "fontSize": "13px"})
+
+
+def _seite():
+    """Die Seite je Aufruf: ohne gueltige Lizenz nur die Sperrseite.
+
+    Bewusst bei JEDEM Seitenaufruf geprueft und nicht einmal beim Start -
+    sonst liefe ein Server, der vor dem Ablauf gestartet wurde, einfach
+    weiter.
+    """
+    status = _lizenz.pruefe()
+    if not status.gueltig:
+        return _sperrseite(status)
+    banner = _lizenzbanner(status)
+    return html.Div([banner, layout()]) if banner else layout()
+
+
 app = Dash(__name__, title="Aero Studio")
-app.layout = layout
+# Einmal aufbauen, unabhaengig von der Lizenz: Dabei melden die Zahlenfelder
+# ihre Schrittweiten an (_SCHRITTE). Frueher geschah das nebenbei, weil Dash
+# das Layout beim Zuweisen einmal aufruft - ohne Lizenz kaeme dort aber nur
+# die Sperrseite heraus.
+layout()
+app.layout = _seite
+
+
+@app.server.before_request
+def _lizenz_am_server():
+    """Ohne Lizenz nimmt der Server keine Rechenauftraege an.
+
+    Die Sperrseite allein reicht nicht: Wer die Oberflaeche aus einem
+    frueheren Aufruf noch offen hat oder die Anfragen von Hand schickt,
+    wuerde sonst weiter rechnen und exportieren.
+    """
+    from flask import request
+
+    if request.method == "POST" and request.path.endswith("_dash-update-component"):
+        status = _lizenz.pruefe()
+        if not status.gueltig:
+            return ({"fehler": f"Aero Studio ist gesperrt. {status.grund}"}, 403)
+    return None
 
 
 ANSICHTEN = ("profil", "fluegel", "kaskade", "unterboden", "balance", "regeln",
@@ -4413,6 +4493,12 @@ def starten(port: int = 8051, browser: bool = True) -> None:
     "OSError: [Errno 98] Address already in use" - und der Anwender schliesst
     das Fenster und versucht es noch einmal, mit demselben Ergebnis.
     """
+    status = _lizenz.pruefe()
+    print()
+    print(f"  {status.kurztext()}")
+    if not status.gueltig:
+        print(f"  {_lizenz.anleitung_text()}")
+    print()
     if browser:
         Timer(1.2, lambda: webbrowser.open(f"http://127.0.0.1:{port}")).start()
     try:

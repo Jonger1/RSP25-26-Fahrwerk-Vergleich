@@ -488,6 +488,8 @@ def main(argv: list[str] | None = None) -> int:
     teil.add_argument("--groesse", action="store_true",
                       help="auch Sehne und Halbspannweite variieren")
     arg = teil.parse_args(argv)
+    from .. import lizenz
+    lizenz.pflicht("Der Paket-DoE")
     if arg.ziel is None:
         arg.ziel = gesamt.zielbalance_aus_datei()
         if arg.ziel is None:

@@ -14,6 +14,10 @@ Danach öffnet sich der Browser auf <http://127.0.0.1:8051>.
 Wenn etwas schiefgeht: Der Ordner `.venv` kann gefahrlos gelöscht werden, beim
 nächsten Start wird er neu angelegt.
 
+Ohne gültige Lizenzdatei `lizenz.json` (gibt es beim Aero-Teamleiter, gehört in
+diesen Ordner) ist das Programm gesperrt. Details und das Ausstellen von
+Lizenzen: [ANLEITUNG.md](ANLEITUNG.md), Abschnitt 1, und `aerostudio/lizenz.py`.
+
 ## Von Hand, für Entwicklungsarbeit
 
 ```

@@ -350,6 +350,8 @@ def main(argv: list[str] | None = None) -> int:
                       help="Ergebnisdatei")
     teil.add_argument("--regelstand", default=AKTUELL)
     arg = teil.parse_args(argv)
+    from .. import lizenz
+    lizenz.pflicht("Der DoE")
 
     basis = AeroSpec.laden(arg.spec)
     if basis.unterboden is None:

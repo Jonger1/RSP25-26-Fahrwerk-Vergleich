@@ -180,13 +180,14 @@ Plan, keine Reihenfolge, in der gearbeitet werden muss:
 | M8 | DRS: zweiter Flapwinkel je Kaskadenstufe, Kräftevergleich zu/offen, Regelprüfung und Balance mit offenem DRS, Familientabelle für Creo | `aero/drs.py`, `formate/familientabelle.py`, Reiter *Kaskade* |
 | M3 | Traglinie konvergiert auch hinter dem Abriss: adaptive Dämpfung, Abbruch an Kraft UND induziertem Widerstand. Vorher sprang der Widerstand um bis zu 25 % | `aero/traglinie.py` |
 | M3 | Kaskadenpolare auf der anliegenden Seite linear fortgesetzt statt geklemmt (07.10.). Bei kleiner Streckung lag jeder Streifen jenseits der gerechneten ±6°, die Last war bis in die Spitze konstant. Heckflügel-Beispiel jetzt 71 statt 103 N, induzierter Widerstand am ideal-elliptischen Wert. Dazu ein Hinweis unter wirksamer Streckung 3 | `aero/kaskade3d.py` |
+| — | Lizenz mit Ablaufdatum: Ed25519-signierte `lizenz.json`, Sperrseite und gesperrter Server ohne gültige Lizenz, auch in der Web-Version, Kommandozeilen gesperrt, Vorwarnung 14 Tage vorher, Erkennung einer zurückgestellten Uhr | `lizenz.py`, `ui/app.py` |
 | — | Zielbalance aus `vehicle_ref.yaml` (`fahrdynamik.achslast_vorne_prozent`), noch leer | `aero/gesamt.py` |
 | M8 | Paket-DoE mit Flügelgröße: Sehne −20/+25 %, Halbspannweite bis an die Breitengrenze der Einbauhöhe, vierdimensionale Kennfelder. Die Pareto-Front wird gegen FS Rules 2027 v1.0 geprüft (Nachrücker bis alles geprüft) | `aero/paket.py`, Reiter *Balance* |
 | M9 | Report als PDF per Kommando oder Knopf: Regelkonformität mit Fahrzustand, Geometrie, Druckverteilung, Spannweitenlast, h/c, Unterboden, Balance, Grenzen | `formate/report.py`, Reiter *Projekt* |
 | M8 | Paket-DoE: Flügelwinkel, Unterboden und Rake gemeinsam, Ziele Abtrieb/Balancefehler/Nickwanderung, Flügel-Kennfelder statt Traglinie je Variante, CLI | `aero/paket.py`, Reiter *Balance* |
 | M8 | Gesamtfahrzeug: Front- und Heckflügel aus mehreren Specs plus Unterboden, Aerobalance, Achslasten mit Widerstandsmoment, Nickwanderung | `aero/gesamt.py`, Reiter *Balance* |
 
-Die Testabdeckung liegt bei **648 Tests**, die in gut drei Minuten
+Die Testabdeckung liegt bei **666 Tests**, die in gut drei Minuten
 durchlaufen (`python -m pytest` im Ordner `AERO`).
 
 **Regelstand seit 06.10.2026: FS Rules 2027 v1.0, und nur dieser.** Das Original liegt als `AERO/FS_Rules_2027_v1.0.pdf` im Repo. `regeln/rules_2027.yaml` enthält die Werte samt Wortlaut. FS Rules 2026 v1.1 und der Academy-Entwurf sind entfernt. Gegenüber dem Entwurf hat der endgültige Text drei Abweichungen:
